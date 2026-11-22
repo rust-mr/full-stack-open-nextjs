@@ -1,8 +1,9 @@
-﻿import { notFound } from "next/navigation"
+import { Suspense } from "react"
+import { notFound } from "next/navigation"
 import { getNoteById } from "../../services/notes"
 import { toggleNoteImportance } from "../../actions/notes"
 
-const NotePage = async ({ params }: { params: Promise<{ id: string }> }) => {
+const NoteDetails = async ({ params }: { params: Promise<{ id: string }> }) => {
     const { id } = await params
     const note = getNoteById(Number(id))
 
@@ -21,6 +22,14 @@ const NotePage = async ({ params }: { params: Promise<{ id: string }> }) => {
                 </button>
             </form>
         </div>
+    )
+}
+
+const NotePage = ({ params }: { params: Promise<{ id: string }> }) => {
+    return (
+        <Suspense fallback={<p>Loading note...</p>}>
+            <NoteDetails params={params} />
+        </Suspense>
     )
 }
 
