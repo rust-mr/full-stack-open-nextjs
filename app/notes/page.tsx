@@ -1,4 +1,4 @@
-import { Suspense } from "react"
+﻿import { Suspense } from "react"
 import Link from "next/link"
 import { getNotes } from "../services/notes"
 
@@ -7,10 +7,7 @@ type SearchParams = Promise<{ important?: string }>
 const NotesContent = async ({ searchParams }: { searchParams: SearchParams }) => {
     const { important } = await searchParams
     const showImportant = important === "true"
-    const allNotes = getNotes()
-    const notes = showImportant
-        ? allNotes.filter((note) => note.important)
-        : allNotes
+    const notes = await getNotes(showImportant)
 
     return (
         <>
