@@ -8,18 +8,21 @@ export const getNotes = async (importantOnly: boolean) => {
             where: eq(notes.important, true),
         })
     }
-
     return db.query.notes.findMany()
-}
-
-export const addNote = async (content: string, important: boolean) => {
-    await db.insert(notes).values({ content, important })
 }
 
 export const getNoteById = async (id: number) => {
     return db.query.notes.findFirst({
         where: eq(notes.id, id),
     })
+}
+
+export const addNote = async (
+    content: string,
+    userId: number,
+    important?: boolean,
+) => {
+    await db.insert(notes).values({ content, important, userId })
 }
 
 export const toggleImportance = async (id: number) => {

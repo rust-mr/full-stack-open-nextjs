@@ -7,7 +7,8 @@ import { addNote, toggleImportance } from "../services/notes"
 export const createNote = async (formData: FormData) => {
     const content = formData.get("content") as string
     const important = formData.get("important") === "on"
-    await addNote(content, important)
+    const userId = Number(formData.get("userId"))
+    await addNote(content, userId, important)
 
     revalidatePath("/notes")
     redirect("/notes")
