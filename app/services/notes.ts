@@ -1,6 +1,7 @@
 ﻿import { eq } from "drizzle-orm"
 import { db } from "../../db"
 import { notes } from "../../db/schema"
+import { getCurrentUser } from "./session"
 
 export const getNotes = async (importantOnly: boolean) => {
     if (importantOnly) {
@@ -22,6 +23,11 @@ export const addNote = async (
     userId: number,
     important?: boolean,
 ) => {
+    const user = await getCurrentUser()
+    if (!user) {
+        throw new Error("Not logged in")
+    }
+
     await db.insert(notes).values({ content, important, userId })
 }
 
